@@ -1,0 +1,8 @@
+# Subscriptions, settings and downloaded episodes never belong in the repository.
+data/
+podcasts/
+*.env
+.env
+# Editor and OS clutter.
+.DS_Store
+node_modules/

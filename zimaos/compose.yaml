@@ -1,0 +1,67 @@
+# =============================================================================
+# Longbourn Podcasts for ZimaOS / CasaOS.
+# In the dashboard: App Store › Custom install (the "+" button) › Import, paste
+# this file, Install. The app downloads its own code from GitHub the first
+# time it starts.
+#   Subscriptions, settings, covers:  /DATA/AppData/longbourn/data
+#   Downloaded episodes:              /DATA/Media/Podcasts/<Podcast>/...
+# Open it from the dashboard tile, or http://<server>:8088
+# =============================================================================
+name: longbourn
+services:
+  longbourn:
+    container_name: longbourn-podcasts
+    image: node:22-alpine
+    working_dir: /app
+    restart: unless-stopped
+    # Install (or update) the app code from the GitHub release, then start it.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        # The version to install. Written out in full on each line below, because ZimaOS
+        # expands "$" variables in this command a second time, which would blank them.
+        if [ "$$(cat /app/VERSION 2>/dev/null)" != "1.0.0" ]; then
+          echo "Installing Longbourn Podcasts 1.0.0"
+          rm -rf /tmp/lp && mkdir -p /tmp/lp
+          wget -qO- "https://github.com/Dalexen/longbourn-podcasts/archive/refs/tags/v1.0.0.tar.gz" | tar xz -C /tmp/lp
+          rm -rf /app/* && cp -r /tmp/lp/*/app/. /app/ && echo "1.0.0" > /app/VERSION
+        fi
+        exec node server.js
+    ports:
+      - target: 8088
+        published: "8088"
+        protocol: tcp
+    environment:
+      TZ: UTC
+      PODCAST_DIR_HINT: /DATA/Media/Podcasts
+    volumes:
+      - type: bind
+        source: /DATA/AppData/longbourn/app
+        target: /app
+      - type: bind
+        source: /DATA/AppData/longbourn/data
+        target: /data
+      - type: bind
+        source: /DATA/Media/Podcasts
+        target: /podcasts
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: longbourn
+  author: Longbourn Podcasts contributors
+  developer: Longbourn Podcasts contributors
+  category: Media
+  title:
+    en_us: Longbourn Podcasts
+  tagline:
+    en_us: Subscribe to podcasts and download episodes from their RSS feeds
+  description:
+    en_us: Find podcasts or paste an RSS feed, download new episodes automatically into ordinary folders, and listen in the browser. OPML import and export.
+  icon: https://raw.githubusercontent.com/Dalexen/longbourn-podcasts/main/app/public/icon.svg
+  scheme: http
+  port_map: "8088"
+  index: /

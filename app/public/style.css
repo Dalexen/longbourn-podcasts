@@ -1,0 +1,66 @@
+/* ===========================================================================
+   style.css — Longbourn Podcasts' own additions to the shared Classic Live
+   theme (classic.css). Names start with "lp-".
+   =========================================================================== */
+
+/* Forms that are just one button sit in line with other buttons. */
+.lp-inline { display: inline; }
+/* A row of form controls. */
+.lp-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lp-row input[type=search] { flex: 1; min-width: 160px; }
+.lp-auto { width: auto; }
+.lp-auto-row { padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--cl-line-soft); }
+.lp-navnote { margin: 4px 8px; }
+.lp-error { color: var(--cl-bad); }
+.lp-split { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lp-filters { font-weight: normal; }
+.lp-filters a { margin-left: 8px; }
+.lp-filters a.lp-on { font-weight: bold; color: var(--cl-text); }
+.lp-unsub { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Covers: square, the picture fitted inside. */
+.lp-cover, .lp-cover-sm, .lp-cover-lg, .lp-tile-img { display: block; border: 1px solid #c9d8ea; border-radius: 3px; overflow: hidden; background: #f3f7fb; flex: none; }
+.lp-cover img, .lp-cover-sm img, .lp-cover-lg img, .lp-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-cover { width: 56px; height: 56px; }
+.lp-cover-sm { width: 40px; height: 40px; }
+.lp-cover-lg { width: 150px; height: 150px; }
+.lp-cover-cell { width: 44px; }
+
+/* Episode lists. New ones are bold; played ones are greyed. */
+/* The title column takes the spare width; the others shrink to fit. */
+.lp-grow { width: 100%; }
+.lp-title { font-weight: normal; }
+.lp-new .lp-title { font-weight: bold; }
+.lp-played .lp-title, .lp-played .cl-small { color: var(--cl-muted); }
+.lp-busy { min-width: 120px; }
+.lp-busy .cl-small { display: block; margin-top: 2px; }
+.lp-pager { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 4px 0 14px; }
+
+/* All podcasts: a grid of cover tiles. */
+.lp-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.lp-tile { display: flex; flex-direction: column; gap: 3px; padding: 6px; border: 1px solid transparent; border-radius: 4px; color: var(--cl-text); }
+.lp-tile:hover { text-decoration: none; background: linear-gradient(to bottom, #f4f9fe, #e4effb); border-color: #b9d1ee; }
+.lp-tile-img { width: 100%; aspect-ratio: 1 / 1; height: auto; }
+.lp-tile-name { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* One podcast: details beside its download settings. */
+.lp-show { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
+.lp-show-head, .lp-episode-head { display: flex; gap: 14px; align-items: flex-start; }
+.lp-show-head p, .lp-episode-head p { margin: 0 0 6px; }
+.lp-about summary { cursor: pointer; color: var(--cl-link); }
+.lp-about p { line-height: 1.5; }
+
+/* The player. */
+.lp-player { width: 100%; max-width: 560px; margin: 6px 0 4px; display: block; }
+video.lp-player { max-height: 60vh; background: #000; }
+.lp-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.lp-notes { line-height: 1.55; overflow-wrap: anywhere; }
+
+/* Activity log colours. */
+.lp-log-ok td:last-child { color: var(--cl-ok); }
+.lp-log-error td:last-child { color: var(--cl-bad); }
+
+@media (max-width: 900px) {
+  .lp-show { grid-template-columns: 1fr; }
+  .lp-cover-lg { width: 96px; height: 96px; }
+}
