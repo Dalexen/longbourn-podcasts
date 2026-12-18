@@ -1,5 +1,5 @@
 # =============================================================================
-# Longbourn Podcasts for ZimaOS / CasaOS.
+# Podcasts (codename Longbourn) for ZimaOS / CasaOS.
 # In the dashboard: App Store › Custom install (the "+" button) › Import, paste
 # this file, Install. The app downloads its own code from GitHub the first
 # time it starts.
@@ -22,11 +22,11 @@ services:
         set -e
         # The version to install. Written out in full on each line below, because ZimaOS
         # expands "$" variables in this command a second time, which would blank them.
-        if [ "$$(cat /app/VERSION 2>/dev/null)" != "1.0.0" ]; then
-          echo "Installing Longbourn Podcasts 1.0.0"
+        if [ "$$(cat /app/VERSION 2>/dev/null)" != "1.1.0" ]; then
+          echo "Installing Podcasts 1.1.0"
           rm -rf /tmp/lp && mkdir -p /tmp/lp
-          wget -qO- "https://github.com/Dalexen/longbourn-podcasts/archive/refs/tags/v1.0.0.tar.gz" | tar xz -C /tmp/lp
-          rm -rf /app/* && cp -r /tmp/lp/*/app/. /app/ && echo "1.0.0" > /app/VERSION
+          wget -qO- "https://github.com/Dalexen/longbourn-podcasts/archive/refs/tags/v1.1.0.tar.gz" | tar xz -C /tmp/lp
+          rm -rf /app/* && cp -r /tmp/lp/*/app/. /app/ && echo "1.1.0" > /app/VERSION
         fi
         exec node server.js
     ports:
@@ -36,6 +36,8 @@ services:
     environment:
       TZ: UTC
       PODCAST_DIR_HINT: /DATA/Media/Podcasts
+      # Sign in with WebMail accounts (e.g. http://192.168.1.20:8085); empty = Podcasts' own admin password.
+      WEBMAIL_URL: ""
     volumes:
       - type: bind
         source: /DATA/AppData/longbourn/app
@@ -56,7 +58,7 @@ x-casaos:
   developer: Longbourn Podcasts contributors
   category: Media
   title:
-    en_us: Longbourn Podcasts
+    en_us: Podcasts
   tagline:
     en_us: Subscribe to podcasts and download episodes from their RSS feeds
   description:

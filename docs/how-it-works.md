@@ -1,4 +1,4 @@
-# How Longbourn Podcasts works
+# How Podcasts works (codename Longbourn)
 
 ## Feeds
 
@@ -6,7 +6,7 @@ A podcast is an RSS feed: an XML file listing its episodes, newest first,
 each with an **enclosure**, the address of its audio or video file. Apple's
 `itunes:` additions add the cover, author, duration, and season and episode
 numbers. A few podcasts use Atom instead, where the file is a
-`<link rel="enclosure">`. Longbourn reads both (and RSS 1.0).
+`<link rel="enclosure">`. Podcasts reads both (and RSS 1.0).
 
 The XML reader (`lib/xml.js`) is deliberately forgiving, because real feeds
 often break the rules: HTML entities such as `&nbsp;` in XML, tags left open,

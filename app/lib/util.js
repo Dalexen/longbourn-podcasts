@@ -53,6 +53,8 @@ function send(res, status, body, headers = {}) {
   res.end(body);
 }
 function html(res, body, status = 200) {
+  // Pages leave <!--signin--> in their header for "name · Sign out" (set by the server).
+  if (res.signinHeader !== undefined) body = String(body).replace('<!--signin-->', res.signinHeader);
   send(res, status, body, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
 }
 function json(res, obj, status = 200) {

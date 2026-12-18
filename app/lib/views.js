@@ -10,10 +10,10 @@ const icons = require('./icons');
 const config = require('./config');
 const store = require('./store');
 
-const BRAND = config.APP_NAME;            // "Longbourn Podcasts"
+const BRAND = config.APP_NAME;            // "Podcasts" (Longbourn is only the codename)
 const LOGO = icons.logo('podcasts');      // the glossy purple microphone orb
 
-// Logo + name, with the second word smaller ("Longbourn <small>Podcasts</small>").
+// Logo + name; a two-word name shows its second word smaller.
 function brandHtml() {
   const [first, ...rest] = BRAND.split(' ');
   return `${LOGO}<span>${esc(first)}${rest.length ? ` <small>${esc(rest.join(' '))}</small>` : ''}</span>`;
@@ -79,7 +79,7 @@ function shell(title, active, inner, csrf, { toolbar = '', counts = {} } = {}) {
 <div class="cl-app" data-csrf="${esc(csrf)}">
   <header class="cl-header">
     <a class="cl-brand" href="/">${brandHtml()}</a>
-    <div class="cl-header-links"><a href="/settings">Settings</a></div>
+    <div class="cl-header-links"><!--signin--><a href="/settings">Settings</a></div>
   </header>
   ${toolbar ? `<div class="cl-toolbar">${toolbar}</div>` : ''}
   <div class="cl-body">
@@ -376,4 +376,17 @@ function errorPage({ csrf, title, message, counts }) {
   return shell(title, '', `${flash(message, 'error')}<p><a href="/">Back to new episodes</a></p>`, csrf, { counts });
 }
 
-module.exports = { newPage, podcastsPage, podcastPage, episodePage, downloadsPage, addPage, settingsPage, activityPage, errorPage };
+// The sign-in page design, used by lib/signin.js for its forms.
+function signinPage(title, inner) {
+  return page(title, `
+<div class="cl-signin-page">
+  <div class="cl-signin-brand">${brandHtml()}</div>
+  <div class="cl-signin-card">
+    <h1>${esc(title)}</h1>
+    <div class="cl-box-body">${inner}</div>
+  </div>
+  <div class="cl-signin-foot">Podcasts saved on your home server &middot; ${esc(BRAND)}</div>
+</div>`);
+}
+
+module.exports = { signinPage, newPage, podcastsPage, podcastPage, episodePage, downloadsPage, addPage, settingsPage, activityPage, errorPage };

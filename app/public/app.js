@@ -1,5 +1,5 @@
 /* ===========================================================================
-   app.js — the little bit of scripting Longbourn Podcasts' pages need:
+   app.js — the little bit of scripting the Podcasts pages need:
      • "Are you sure?" questions on Delete and Unsubscribe
      • live progress bars while episodes download
      • remembering where you are in an episode, and marking it played at the end

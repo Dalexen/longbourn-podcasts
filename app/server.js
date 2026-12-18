@@ -1,13 +1,15 @@
 'use strict';
 // ============================================================================
-// server.js — Longbourn Podcasts' web server (port 8088).
+// server.js — Podcasts' web server (codename Longbourn), port 8088.
 //
 // Pages to subscribe to podcasts, see new episodes, download and play them,
 // plus a little JSON for progress bars and for remembering where you are in
 // an episode. It also starts the timer that checks for new episodes.
 //
 // It answers only home-network and VPN (Tailscale) addresses unless
-// ALLOW_PUBLIC=true. There is no password: anyone on your network can use it.
+// ALLOW_PUBLIC=true, and needs a sign-in with a WebMail account (see
+// lib/signin.js). Everyone shares the same podcasts; settings are for the
+// administrator (the WebMail admin password).
 // ============================================================================
 const http = require('http');
 const fs = require('fs');
@@ -20,8 +22,15 @@ const podcasts = require('./lib/podcasts');
 const downloads = require('./lib/downloads');
 const art = require('./lib/art');
 const views = require('./lib/views');
+const signin = require('./lib/signin');
 
 const { html, json, send, redirect, isId } = util;
+
+// Sign-in with your WebMail account (any WebMail user may listen).
+const auth = signin.create({
+  appName: config.APP_NAME, cookie: 'lp_session', dataDir: config.DATA_DIR, webmailUrl: config.WEBMAIL_URL,
+  page: (title, inner) => views.signinPage(title, inner),
+});
 
 // ---------- Static files ----------
 const PUBLIC = path.join(__dirname, 'public');
@@ -101,6 +110,16 @@ async function routes(req, res, url) {
     return send(res, 200, fs.readFileSync(path.join(PUBLIC, p.slice(1))), { 'Content-Type': STATIC[p], 'Cache-Control': 'no-cache' });
   }
   if (p === '/health') return send(res, 200, 'ok\n', { 'Content-Type': 'text/plain' });
+
+  // Sign in / out, then everything else needs a signed-in person.
+  if (await auth.handle(req, res, url)) return undefined;
+  const who = auth.guard(req, res, url);
+  if (!who) return undefined;
+  res.signinHeader = auth.headerHtml(who, auth.csrf(req, res));
+  // Changing settings and importing a podcast list are for the administrator.
+  if (req.method === 'POST' && (p === '/settings' || p === '/opml/import') && !who.admin) {
+    return html(res, views.errorPage({ csrf, title: 'Administrator only', message: 'Only the administrator can change settings. Sign out, then sign in as admin with the WebMail admin password.', counts: counts() }), 403);
+  }
 
   // Form posts must carry the CSRF token; the JSON calls send it in a header.
   let form = {};
@@ -290,7 +309,7 @@ async function routes(req, res, url) {
 
 http.createServer(async (req, res) => {
   if (!config.ALLOW_PUBLIC && !util.isPrivate(util.clientIp(req))) {
-    return send(res, 403, 'Longbourn Podcasts only answers devices on your home network or VPN.\n', { 'Content-Type': 'text/plain' });
+    return send(res, 403, `${config.APP_NAME} only answers devices on your home network or VPN.\n`, { 'Content-Type': 'text/plain' });
   }
   try {
     await routes(req, res, new URL(req.url, 'http://localhost'));

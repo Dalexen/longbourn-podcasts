@@ -17,6 +17,7 @@ commented line by line.
 | `app/lib/podcasts.js` | Subscribing, checking (and the timer), auto-download rules, unsubscribing, played/new marks, OPML. |
 | `app/lib/downloads.js` | The download queue, file naming, "keep the newest N", deleting files, recovery after a restart. |
 | `app/lib/art.js` | Fetches and caches covers. |
+| `app/lib/signin.js` | Sign-in with WebMail accounts (shared with the other home apps), with a 30-day offline fallback and its own admin password when there's no WebMail. |
 | `app/lib/views.js` | The HTML of every page. |
 | `app/lib/icons.js` | The shared "Classic Live" icon set and app logos. |
 | `app/public/classic.css` | The shared "Classic Live" theme. |

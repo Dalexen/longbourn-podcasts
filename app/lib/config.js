@@ -1,6 +1,6 @@
 'use strict';
 // ============================================================================
-// config.js — every setting Longbourn Podcasts reads from its environment.
+// config.js — every setting Podcasts (codename Longbourn) reads from its environment.
 // All are optional.
 // ============================================================================
 
@@ -11,7 +11,10 @@ function env(name, fallback = '') {
 }
 
 module.exports = {
-  APP_NAME: env('APP_NAME', 'Longbourn Podcasts'),        // name in the header
+  APP_NAME: env('APP_NAME', 'Podcasts'),                  // name in the header
+  // WebMail's address, for signing in with WebMail accounts (e.g.
+  // http://192.168.12.147:8085). Empty = Podcasts has its own admin password.
+  WEBMAIL_URL: env('WEBMAIL_URL', ''),
   DATA_DIR: env('DATA_DIR', '/data'),                      // subscriptions, settings, artwork
   PODCAST_DIR: env('PODCAST_DIR', '/podcasts'),            // downloaded episodes: <podcast>/<date> <title>.mp3
   // Where people find the episode files on the server itself (shown on the pages).

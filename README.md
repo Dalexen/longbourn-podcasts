@@ -1,6 +1,6 @@
 # Longbourn Podcasts
 
-A podcast downloader for your own server. Subscribe to podcasts by searching
+**Podcasts** (codename Longbourn) is a podcast downloader for your own server. Subscribe to podcasts by searching
 for them or pasting their RSS feed, and new episodes download by themselves
 into ordinary folders that any other app can use. Listen in the browser, and
 it remembers where you stopped.
@@ -12,7 +12,8 @@ it remembers where you stopped.
 - **Listen in the browser** with your place remembered; episodes that aren't downloaded can be streamed.
 - **OPML** import and export, to move subscriptions from or to any other podcast app.
 - Polite to podcast hosts: feeds are only re-downloaded when they've changed (ETag / Last-Modified).
-- A classic late-2000s look (the "Classic Live" theme shared with [Pemberley WebMail](https://github.com/Dalexen/pemberley-webmail), [Netherfield NetBoot](https://github.com/Dalexen/netherfield-netboot) and [Rosings Arcade](https://github.com/Dalexen/rosings-arcade)).
+- **Sign in with WebMail**: everyone uses their [WebMail](https://github.com/Dalexen/pemberley-webmail) account; settings and imports are for `admin` (the WebMail admin password). Without WebMail, Podcasts has its own admin password.
+- A classic late-2000s look (the "Classic Live" theme shared with [WebMail](https://github.com/Dalexen/pemberley-webmail), [NetBoot](https://github.com/Dalexen/netherfield-netboot), [Arcade](https://github.com/Dalexen/rosings-arcade), [Wiki](https://github.com/Dalexen/lambton-wiki) and [Network](https://github.com/Dalexen/meryton-network)).
 - Plain Node.js with no npm packages; every line is commented.
 
 ## Install with Docker Compose
@@ -27,13 +28,20 @@ Open `http://<server>:8088` and add a podcast. Episodes appear in `./podcasts`.
 
 ## Install on ZimaOS or CasaOS
 
-App Store › Custom install › **Import**, paste [zimaos/compose.yaml](zimaos/compose.yaml), Install.
+App Store › Custom install › **Import**, paste [zimaos/compose.yaml](zimaos/compose.yaml), set
+`WEBMAIL_URL` to your WebMail's address (or leave it empty), Install.
 Episodes are saved in `/DATA/Media/Podcasts`.
 
 ## Who can use it
 
-There is no password: anyone who can reach the server can use it. So it
-**only answers home-network and VPN addresses** (192.168.x.x, 10.x.x.x,
+Everyone signs in. With `WEBMAIL_URL` set, that's their WebMail user name and
+password (Podcasts asks WebMail, and remembers a hash for 30 days so it keeps
+working while WebMail is down); the administrator signs in as **admin** with
+the WebMail admin password and is the only one who can change settings or
+import a subscription list. Everyone shares the same podcasts. Without
+`WEBMAIL_URL`, Podcasts asks for its own admin password on first visit.
+
+It also **only answers home-network and VPN addresses** (192.168.x.x, 10.x.x.x,
 172.16–31.x.x, and Tailscale's 100.64–127.x.x). To listen away from home,
 use a VPN such as [Tailscale](https://tailscale.com/). Don't forward port
 8088 from your router.
@@ -52,7 +60,8 @@ As environment variables, all optional:
 | `DATA_DIR` | `/data` | Subscriptions, settings, covers. |
 | `PODCAST_DIR` | `/podcasts` | Where episodes are saved. |
 | `PODCAST_DIR_HINT` | `PODCAST_DIR` | The same folder as people see it on the server (shown on the pages). |
-| `ALLOW_PUBLIC` | `false` | `true` answers any address. Only behind your own sign-in. |
+| `WEBMAIL_URL` | *(empty)* | WebMail's address, to sign in with WebMail accounts. Empty: Podcasts has its own admin password. |
+| `ALLOW_PUBLIC` | `false` | `true` answers any address (not recommended). |
 | `DIRECTORY_URL` | Apple's search | The podcast directory used by "Find a podcast". |
 
 ## Documentation
