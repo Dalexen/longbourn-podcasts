@@ -24,4 +24,5 @@ commented line by line.
 | `app/public/style.css` | This app's own styles. |
 | `app/public/app.js` | Confirm questions, live progress bars, saving the player's position, reading OPML files. |
 | `app/public/icons.js` | The icon set for the browser. |
+| `app/public/dialog.js` | The shared "Are you sure?" and notice boxes, drawn inside the page in the classic look (the browser's own `confirm()` pop-ups don't show in some embedded browsers). Forms with `data-confirm` ask through it. |
 | `app/public/icon.svg` | The app's icon (dashboard tile and browser tab). |

@@ -10,11 +10,8 @@
   var app = document.querySelector('.cl-app');
   var csrf = app ? app.getAttribute('data-csrf') : '';
 
-  // Forms with data-confirm="question" ask before they submit.
-  document.addEventListener('submit', function (e) {
-    var q = e.target.getAttribute && e.target.getAttribute('data-confirm');
-    if (q && !window.confirm(q)) e.preventDefault();
-  });
+  // Forms with data-confirm="question" ask before they submit: dialog.js
+  // shows the question in the page (see that file for why not confirm()).
 
   // ---- Progress bars ----
   // Elements with data-progress-for="<feed>/<episode>" and data-state of
@@ -97,7 +94,7 @@
       e.preventDefault();
       var file = fileInput.files && fileInput.files[0];
       if (!file) return;
-      if (file.size > 4 * 1024 * 1024) { window.alert('That file is too large to be an OPML list.'); return; }
+      if (file.size > 4 * 1024 * 1024) { window.ClassicDialog.alert('That file is too large to be an OPML list.'); return; }
       file.text().then(function (t) { text.value = t; opmlForm.submit(); });
     });
   }
