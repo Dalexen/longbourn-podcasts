@@ -86,6 +86,7 @@ podcasts can download nothing, or just their newest episode.
 | `/data/longbourn.json` | Settings, the podcast list, the activity log. |
 | `/data/feeds/<id>.json` | Each podcast's episodes, with download, played and position state. |
 | `/data/art/` | Covers (fetched once; up to 20 MB each, since some feeds use very large pictures). A cover that can't be fetched is noted on the Activity page with the reason. |
+| `/data/signin.json`, `/data/sessions.json` | Remembered sign-ins (hashes), and who is signed in, so restarting or updating doesn't sign anyone out (only a SHA-256 of each session id is kept). |
 | `/podcasts/` | The episode files. |
 
 Unsubscribing can keep or delete a podcast's downloads.
