@@ -23,7 +23,7 @@ services:
         # The version to install. Written out in full on each line below, because ZimaOS
         # expands "$" variables in this command a second time, which would blank them.
         if [ "$$(cat /app/VERSION 2>/dev/null)" != "1.2.0" ]; then
-          echo "Installing Podcasts 1.1.0"
+          echo "Installing Podcasts 1.2.0"
           rm -rf /tmp/lp && mkdir -p /tmp/lp
           wget -qO- "https://github.com/Dalexen/longbourn-podcasts/archive/refs/tags/v1.2.0.tar.gz" | tar xz -C /tmp/lp
           rm -rf /app/* && cp -r /tmp/lp/*/app/. /app/ && echo "1.2.0" > /app/VERSION
