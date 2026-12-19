@@ -30,6 +30,14 @@ const { html, json, send, redirect, isId } = util;
 const auth = signin.create({
   appName: config.APP_NAME, cookie: 'lp_session', dataDir: config.DATA_DIR, webmailUrl: config.WEBMAIL_URL, accountsUrl: config.ACCOUNTS_URL, appId: 'podcasts',
   page: (title, inner) => views.signinPage(title, inner),
+  // The first-use screens when Podcasts runs on its own (see lib/signin.js).
+  welcome: {
+    about: 'Follow podcasts and keep their episodes on this server, so everyone at home can listen, even without the internet.',
+    next: [
+      { href: '/add', label: 'Add a podcast', text: 'search for one or paste its feed address' },
+      { href: '/settings', label: 'Settings', text: 'how many episodes to keep and when to check for new ones' },
+    ],
+  },
 });
 
 // ---------- Static files ----------
