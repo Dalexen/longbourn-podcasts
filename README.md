@@ -46,6 +46,15 @@ It also **only answers home-network and VPN addresses** (192.168.x.x, 10.x.x.x,
 use a VPN such as [Tailscale](https://tailscale.com/). Don't forward port
 8088 from your router.
 
+## Home accounts
+
+With the [Accounts](https://github.com/Dalexen/gracechurch-accounts) app, set `ACCOUNTS_URL` to its
+address (for example `http://192.168.1.20:8094`) and press **Allow** next to Podcasts on
+Accounts' Apps page. People then sign in with their home account, and Accounts decides who
+may use Podcasts and who is an administrator here. Podcasts keeps a scrambled copy of the list, so
+sign-ins keep working while Accounts is off. Without `ACCOUNTS_URL`, Podcasts works as
+described above.
+
 ## Settings
 
 In the app (**Settings**): how often to check for new episodes (default every
@@ -60,6 +69,7 @@ As environment variables, all optional:
 | `DATA_DIR` | `/data` | Subscriptions, settings, covers. |
 | `PODCAST_DIR` | `/podcasts` | Where episodes are saved. |
 | `PODCAST_DIR_HINT` | `PODCAST_DIR` | The same folder as people see it on the server (shown on the pages). |
+| `ACCOUNTS_URL` | (none) | The Accounts app's address, to sign in with home accounts (checked before `WEBMAIL_URL`). |
 | `WEBMAIL_URL` | *(empty)* | WebMail's address, to sign in with WebMail accounts. Empty: Podcasts has its own admin password. |
 | `ALLOW_PUBLIC` | `false` | `true` answers any address (not recommended). |
 | `DIRECTORY_URL` | Apple's search | The podcast directory used by "Find a podcast". |

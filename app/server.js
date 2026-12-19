@@ -28,7 +28,7 @@ const { html, json, send, redirect, isId } = util;
 
 // Sign-in with your WebMail account (any WebMail user may listen).
 const auth = signin.create({
-  appName: config.APP_NAME, cookie: 'lp_session', dataDir: config.DATA_DIR, webmailUrl: config.WEBMAIL_URL,
+  appName: config.APP_NAME, cookie: 'lp_session', dataDir: config.DATA_DIR, webmailUrl: config.WEBMAIL_URL, accountsUrl: config.ACCOUNTS_URL, appId: 'podcasts',
   page: (title, inner) => views.signinPage(title, inner),
 });
 

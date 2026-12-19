@@ -15,6 +15,7 @@ module.exports = {
   // WebMail's address, for signing in with WebMail accounts (e.g.
   // http://192.168.12.147:8085). Empty = Podcasts has its own admin password.
   WEBMAIL_URL: env('WEBMAIL_URL', ''),
+  ACCOUNTS_URL: env('ACCOUNTS_URL', ''),                    // the Accounts app's address, for signing in with home accounts (checked before WEBMAIL_URL)
   DATA_DIR: env('DATA_DIR', '/data'),                      // subscriptions, settings, artwork
   PODCAST_DIR: env('PODCAST_DIR', '/podcasts'),            // downloaded episodes: <podcast>/<date> <title>.mp3
   // Where people find the episode files on the server itself (shown on the pages).
